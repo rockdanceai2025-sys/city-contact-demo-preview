@@ -10,6 +10,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>はじめてのカラーコンタクト（デモ）｜確認用ページ</title>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -212,7 +213,7 @@
     button.disabled = true;
     say('読み込んでいます…', false);
 
-    return fetch('site.bin')
+    return fetch('site.bin?v=' + Date.now(), { cache: 'no-store' })  /* 毎回最新を読み込む（古いページが出ないように） */
       .then(function (res) {
         if (!res.ok) throw new Error('fetch-failed');
         return res.arrayBuffer();
